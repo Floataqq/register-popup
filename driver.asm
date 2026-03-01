@@ -592,19 +592,14 @@ endp
 ; write the cpu state to `cpu_state`
 write_cpu_state proc
   push ax
-
-  mov    cs:[cpu_state].r_ax, ax
-  mov    cs:[cpu_state].r_bx, bx
-  mov    cs:[cpu_state].r_cx, cx
-  mov    cs:[cpu_state].r_dx, dx
-  mov    cs:[cpu_state].r_si, si
-  mov    cs:[cpu_state].r_di, di
-  mov    cs:[cpu_state].r_sp, sp
-  mov    cs:[cpu_state].r_bp, bp
   
-  getseg cs:[cpu_state].r_ds, ax, ds
-  getseg cs:[cpu_state].r_ss, ax, ss
-  getseg cs:[cpu_state].r_es, ax, es
+  irp reg, <ax, bx, cx, dx, si, di, sp, bp>
+    mov    cs:[cpu_state].r_&reg, &reg
+  endm
+  
+  irp seg, <ds, ss, es>
+    getseg cs:[cpu_state].r_&seg, ax, &seg
+  endm
   
   ; cs and ip are saved before this call
   pop ax
