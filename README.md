@@ -30,3 +30,15 @@ To build the program, run these commands in the DOS console:
 > driver.com # driver.com is the resulting TSR
 ```
 
+#### The test program
+A simple program to test that the register values are correct. The process is as follows:
+1. compile `test.asm` with the same commands as the driver
+2. run the driver program, but don't enable the popup
+3. run `test.com`, then enable the popup
+4. the popup should show specific values in ax-dx, si and di, like this:
+![Special register values when running the test program](images/test.png)
+5. press the **1** key to exit test.com
+
+How it works: as there is only a single process, the `test.com` program just constantly puts these special values into the registers, so when the 9th (that the popup hooks) interrupt is called, the register values are *most likely* these special numbers. And it also checks for the 1 key to be pressed to exit :)
+
+
